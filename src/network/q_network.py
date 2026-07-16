@@ -37,7 +37,9 @@ class QNetwork:
     
     def predict(self, state):
         # Predict Q-values for the given state
-        return np.argmax(self.forward(state))
+        q_values = self.forward(state)
+
+        return (np.argmax(q_values), q_values)  # Return the action with the highest Q-value and the Q-values themselves
     
 
     def update_parameters(self, dW1, db1, dW2, db2, learning_rate):
